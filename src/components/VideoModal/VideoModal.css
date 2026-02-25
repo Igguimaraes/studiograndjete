@@ -1,0 +1,66 @@
+.gj-vm {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.gj-vm__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  border: none;
+  cursor: pointer;
+}
+
+.gj-vm__panel {
+  position: relative;
+  width: min(980px, 96vw);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 21, 36, 0.12);
+  border-radius: 26px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.gj-vm__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(0, 21, 36, 0.08);
+}
+
+.gj-vm__title {
+  margin: 0;
+  font-weight: 950;
+  color: var(--navy);
+}
+
+.gj-vm__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 21, 36, 0.1);
+  background: rgba(0, 21, 36, 0.05);
+  cursor: pointer;
+}
+
+.gj-vm__video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: rgba(0, 21, 36, 0.06);
+}
+
+.gj-vm__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

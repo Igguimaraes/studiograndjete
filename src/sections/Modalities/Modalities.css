@@ -1,0 +1,220 @@
+.gj-mod {
+  padding: var(--section-pad) 0;
+}
+
+.gj-mod__container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.gj-mod__header {
+  margin-bottom: 18px;
+}
+
+.gj-mod__kicker {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--terracotta);
+}
+
+.gj-mod__title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.9vw, 34px);
+  line-height: 1.12;
+  color: var(--navy);
+}
+
+.gj-mod__subtitle {
+  margin: 0;
+  opacity: 0.9;
+  line-height: 1.7;
+  max-width: 78ch;
+}
+
+/* Grid */
+.gj-mod__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+/* Card */
+.gj-modCard {
+  background: rgba(255, 255, 255, 0.78);
+  border: var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.gj-modCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Media com leve moldura */
+.gj-modCard__media {
+  position: relative;
+  height: 210px; /* mais alto e elegante */
+  overflow: hidden;
+  background: rgba(0, 21, 36, 0.04);
+}
+
+.gj-modCard__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transform: scale(1);
+  transition: transform 0.6s ease;
+}
+
+.gj-modCard:hover .gj-modCard__img {
+  transform: scale(1.05);
+}
+
+/* “shine” sutil */
+.gj-modCard__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0)
+  );
+  transform: translateX(-35%);
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    transform 0.6s ease;
+  pointer-events: none;
+}
+
+.gj-modCard:hover .gj-modCard__media::after {
+  opacity: 1;
+  transform: translateX(35%);
+}
+
+/* Corpo */
+.gj-modCard__body {
+  padding: 14px 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.gj-modCard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gj-modCard__title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--navy);
+  letter-spacing: -0.1px;
+}
+
+.gj-modCard__pill {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 125, 0, 0.12);
+  border: 1px solid rgba(255, 125, 0, 0.18);
+  color: var(--terracotta);
+  white-space: nowrap;
+}
+
+.gj-modCard__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  opacity: 0.9;
+}
+
+/* Divider + Galeria */
+.gj-mod__divider {
+  height: 1px;
+  background: rgba(0, 21, 36, 0.1);
+  margin: 28px 0 18px;
+}
+
+.gj-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.gj-gallery__img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 22px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.gj-gallery__img:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.gj-mod__note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* ===== Animação em cascata ===== */
+.gj-revealCard {
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.gj-revealCard.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Responsivo */
+@media (max-width: 980px) {
+  .gj-mod__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .gj-mod__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gj-modCard__media {
+    height: 220px;
+  }
+
+  .gj-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gj-gallery__img {
+    height: 260px;
+  }
+}

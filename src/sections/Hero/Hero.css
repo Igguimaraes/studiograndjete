@@ -1,0 +1,192 @@
+.gj-hero {
+  min-height: calc(100vh - 80px); /* desconta o header */
+  display: flex;
+  align-items: center;
+  padding: 72px 0;
+  position: relative;
+}
+
+.gj-hero__container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 16px;
+
+  display: grid;
+  grid-template-columns: 1fr 1.1fr; /* imagem ganha mais espaço */
+  gap: clamp(24px, 5vw, 56px);
+  align-items: center;
+
+  min-height: 100%;
+}
+
+.gj-hero__kicker {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--terracotta);
+  letter-spacing: 0.2px;
+}
+
+.gj-hero__title {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.6px;
+}
+
+.gj-hero__subtitle {
+  margin: 0 0 18px;
+  max-width: 58ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.gj-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 14px;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.gj-btn--primary {
+  background: var(--orange-grad);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.gj-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.gj-btn--ghost {
+  background: rgba(0, 21, 36, 0.06);
+  border: 1px solid rgba(0, 21, 36, 0.08);
+  color: var(--navy);
+}
+
+.gj-btn--ghost:hover {
+  opacity: 0.95;
+}
+
+.gj-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gj-badge {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 125, 0, 0.1);
+  border: 1px solid rgba(255, 125, 0, 0.14);
+  color: var(--terracotta);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* Card da professora (direita) */
+.gj-hero__media {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gj-hero__mediaCard {
+  width: min(520px, 100%);
+  border-radius: 28px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.82);
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+
+  transition:
+    transform 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.gj-hero__mediaCard:hover {
+  transform: scale(1.04);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.18);
+}
+
+.gj-hero__mediaImage {
+  width: 100%;
+  height: clamp(360px, 48vh, 520px);
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.gj-hero__mediaInfo {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.gj-hero__mediaName {
+  font-size: 16px;
+  color: var(--navy);
+}
+.gj-hero__mediaRole {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--terracotta);
+}
+.gj-hero__mediaExp {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.gj-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 80px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.8)
+  );
+}
+
+/* Responsivo */
+
+@media (max-width: 768px) {
+  .gj-hero {
+    min-height: auto;
+    padding: 56px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .gj-hero__container {
+    grid-template-columns: 1fr;
+  }
+
+  .gj-hero__mediaCard {
+    width: 100%;
+  }
+
+  .gj-hero__mediaImage {
+    height: 320px;
+  }
+}

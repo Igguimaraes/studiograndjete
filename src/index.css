@@ -1,0 +1,123 @@
+:root {
+  --orange: #ff7d00;
+  --orange-strong: #ff6a00;
+  --orange-grad: linear-gradient(135deg, #ff7d00, #ff6a00);
+
+  --navy: #001524;
+  --terracotta: #78290f;
+  --cream: #ffecd1;
+  --black: #000000;
+
+  --container: 1100px; /* um pouco mais “premium” que 1180 */
+  --radius: 20px;
+
+  --shadow-sm: 0 10px 22px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.1);
+  --border: 1px solid rgba(0, 21, 36, 0.1);
+
+  --section-pad: clamp(42px, 6vw, 76px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Poppins,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  color: var(--navy);
+
+  /* ✅ Fundo com “cara de produto”: claro + glow laranja (sem lavar tudo) */
+  background:
+    radial-gradient(
+      900px 520px at 18% 10%,
+      rgba(255, 125, 0, 0.18),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 520px at 82% 16%,
+      rgba(255, 125, 0, 0.12),
+      transparent 64%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.88),
+      rgba(255, 236, 209, 0.55)
+    );
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container e seção padrão */
+.gj-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.gj-section {
+  padding: var(--section-pad) 0;
+}
+
+/* “Cartão” padrão para blocos importantes */
+.gj-surface {
+  background: rgba(255, 255, 255, 0.78);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Linha de acento */
+.gj-accentLine {
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--orange-grad);
+  margin: 10px 0 14px;
+}
+
+/* ===== Reveal animation ===== */
+.gj-reveal {
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+.gj-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gj-delay {
+  transition-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

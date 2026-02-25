@@ -1,0 +1,119 @@
+.gj-teacher {
+  padding: calc(var(--section-pad) + 20px) 0;
+  min-height: calc(100vh - 120px); /* quase uma dobra */
+  display: flex;
+  align-items: center;
+}
+
+.gj-teacher__container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 36px);
+
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr; /* imagem ganha peso */
+  gap: clamp(22px, 4vw, 40px);
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.74);
+  border: var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.gj-teacher__img {
+  width: 100%;
+  height: clamp(600px, 55vh, 560px);
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 21, 36, 0.12);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+.gj-teacher__img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.18);
+}
+
+.gj-teacher__kicker {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--terracotta);
+}
+
+.gj-teacher__title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.1;
+}
+
+.gj-teacher__text {
+  font-size: 15.5px;
+  line-height: 1.75;
+  max-width: 62ch;
+  margin-bottom: 18px;
+}
+
+.gj-teacher__list {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  opacity: 0.9;
+}
+
+.gj-teacher__highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.gj-teacher__card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 125, 0, 0.12),
+    rgba(255, 125, 0, 0.06)
+  );
+  border: 1px solid rgba(255, 125, 0, 0.18);
+  border-radius: 20px;
+  padding: 14px;
+}
+
+.gj-teacher__cardTop {
+  font-size: 12px;
+  opacity: 0.8;
+  font-weight: 800;
+}
+.gj-teacher__cardMain {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.gj-teacher__cardSub {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .gj-teacher {
+    min-height: auto;
+    padding: var(--section-pad) 0;
+  }
+
+  .gj-teacher__container {
+    grid-template-columns: 1fr;
+  }
+
+  .gj-teacher__img {
+    height: 360px;
+  }
+
+  .gj-teacher__highlights {
+    grid-template-columns: 1fr;
+  }
+}
